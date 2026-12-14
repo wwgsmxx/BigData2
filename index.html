@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data — Midterm 2 — Емтиханға дайындық (1, 2 және 3 жауапты тесттер)</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-[#111827] min-h-screen antialiased selection:bg-[#2563EB] selection:text-white">
+
+  <!-- Fixed Pure White Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[860px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14 gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#111827] truncate">
+            Big Data — Midterm 2 — 1, 2 және 3 жауапты тесттер
+          </h1>
+        </div>
+        <span class="text-xs font-medium text-[#4B5563] hidden md:inline shrink-0">
+          50 сұрақ • Пернетақта: 1–8, Enter, ←/→
+        </span>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 pb-2 overflow-x-auto no-scrollbar" aria-label="Негізгі бөлімдер">
+        <button data-tab="practice" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+          </svg>
+          <span>Дайындық</span>
+        </button>
+
+        <button data-tab="exam" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Емтихан</span>
+        </button>
+
+        <button data-tab="mistakes" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          <span>Қатемен жұмыс</span>
+          <span id="mistakesNavBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#DC2626] text-white leading-none">0</span>
+        </button>
+
+        <button data-tab="bank" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span>Сұрақтар базасы</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[860px] mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16">
+    <div id="appRoot" class="fade-in"></div>
+  </main>
+
+  <!-- Pure White Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 p-4">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 id="modalTitle" class="text-lg font-bold text-[#111827] mb-2"></h3>
+      <p id="modalMessage" class="text-sm text-[#4B5563] mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#111827] bg-white border border-[#E5E7EB] hover:bg-gray-50 transition-colors">
+          Бас тарту
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+          Растау
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#111827] text-sm font-semibold shadow-lg">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 50-QUESTION DATASET FOR BIG DATA — MIDTERM 2
+    //    (20 Single + 15 Two-Answer + 15 Three-Answer)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // === PART A: 20 SINGLE-CHOICE QUESTIONS (type: 1) ===
+      {
+        id: 1,
+        type: 1,
+        q: "Which preprocessing operation divides a text document into individual words or tokens?",
+        correct: ["Tokenization"],
+        wrong: ["Lemmatization", "Stemming", "Vectorization", "Stop-word removal"]
+      },
+      {
+        id: 2,
+        type: 1,
+        q: "A review contains the sentence “The products were delivered quickly.” Which operation reduces “delivered” to a base form such as “deliver” using vocabulary and grammatical context?",
+        correct: ["Lemmatization"],
+        wrong: ["Tokenization", "Bag-of-Words encoding", "One-hot encoding", "Character n-gram splitting"]
+      },
+      {
+        id: 3,
+        type: 1,
+        q: "Using the vocabulary [data, mining, big, analytics], what is the Bag-of-Words vector for “big data mining data”?",
+        correct: ["[2, 1, 1, 0]"],
+        wrong: ["[1, 1, 2, 0]", "[2, 1, 0, 1]", "[1, 2, 1, 0]", "[2, 2, 1, 0]"]
+      },
+      {
+        id: 4,
+        type: 1,
+        q: "A term occurs in 10 documents out of 1,000. Using IDF = log10(N/DF), what is its IDF?",
+        correct: ["2"],
+        wrong: ["1", "3", "10", "100"]
+      },
+      {
+        id: 5,
+        type: 1,
+        q: "Which representation records whether a word occurs in a document but does not preserve its frequency or word order?",
+        correct: ["Binary Bag-of-Words"],
+        wrong: ["TF-IDF weighting", "Word count Bag-of-Words", "Word-level trigrams", "Contextual BERT embeddings"]
+      },
+      {
+        id: 6,
+        type: 1,
+        q: "A KNN classifier uses K = 5. Three nearest neighbors belong to Class A and two belong to Class B. What class is predicted by majority voting?",
+        correct: ["Class A"],
+        wrong: ["Class B", "Both Class A and Class B equally", "Undefined because K is odd", "The class of the farthest neighbor"]
+      },
+      {
+        id: 7,
+        type: 1,
+        q: "Which classifier seeks a decision boundary that maximizes the margin between classes?",
+        correct: ["Support Vector Machine (SVM)"],
+        wrong: ["K-Nearest Neighbors (KNN)", "Multinomial Naive Bayes", "K-Means clustering", "Decision Stump"]
+      },
+      {
+        id: 8,
+        type: 1,
+        q: "Which value from the URL https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=120s should be passed as the YouTube videoId?",
+        correct: ["dQw4w9WgXcQ"],
+        wrong: ["dQw4w9WgXcQ&t=120s", "120s", "watch?v=dQw4w9WgXcQ", "https://www.youtube.com/watch"]
+      },
+      {
+        id: 9,
+        type: 1,
+        q: "Which YouTube Data API v3 method requests comment threads associated with a video?",
+        correct: ["commentThreads().list()"],
+        wrong: ["videos().comments()", "channels().listComments()", "search().commentThreads()", "playlists().list()"]
+      },
+      {
+        id: 10,
+        type: 1,
+        q: 'What is the purpose of build("youtube", "v3", developerKey=API_KEY) in Python?',
+        correct: ["It creates a YouTube Data API v3 service client authenticated with the API key."],
+        wrong: [
+          "It downloads a YouTube video file directly to local storage.",
+          "It trains a sentiment analysis model on YouTube comments.",
+          "It creates a new YouTube channel using the developer key.",
+          "It converts JSON API responses into a Pandas DataFrame automatically."
+        ]
+      },
+      {
+        id: 11,
+        type: 1,
+        q: "In a YouTube API response, which field commonly contains the displayed text of a top-level comment?",
+        correct: ["textDisplay"],
+        wrong: ["totalReplyCount", "videoId", "nextPageToken", "etag"]
+      },
+      {
+        id: 12,
+        type: 1,
+        q: "What does the maxResults=100 parameter request in commentThreads().list()?",
+        correct: ["Up to 100 comment threads per API response page."],
+        wrong: [
+          "Exactly 100 replies for every single comment.",
+          "A maximum of 100 characters per comment text.",
+          "At most 100 API calls per day.",
+          "Only comments that have at least 100 likes."
+        ]
+      },
+      {
+        id: 13,
+        type: 1,
+        q: "What is the main pre-training objective of BERT's masked language modeling task?",
+        correct: ["Predicting masked tokens in a sentence using bidirectional context."],
+        wrong: [
+          "Predicting the next word using only left-to-right context.",
+          "Clustering sentences into fixed topics without labels.",
+          "Factorizing a global word-word co-occurrence count matrix.",
+          "Translating sentences from one language to another."
+        ]
+      },
+      {
+        id: 14,
+        type: 1,
+        q: "How do traditional GloVe embeddings represent words?",
+        correct: ["As static, dense, fixed-length vectors learned from global word co-occurrence statistics."],
+        wrong: [
+          "As dynamic vectors that change for every sentence context.",
+          "As sparse binary vectors equal in length to the vocabulary.",
+          "As character-level images processed by 2D convolutions.",
+          "As rule-based dictionaries of grammatical tags only."
+        ]
+      },
+      {
+        id: 15,
+        type: 1,
+        q: "Which neural network architecture uses convolutional filters to identify local phrase patterns in text?",
+        correct: ["Convolutional Neural Network (CNN)"],
+        wrong: [
+          "Recurrent Neural Network (RNN)",
+          "Multilayer Perceptron without convolutions",
+          "Naive Bayes classifier",
+          "K-Nearest Neighbors (KNN)"
+        ]
+      },
+      {
+        id: 16,
+        type: 1,
+        q: "In a recurrent neural network, what is the hidden state primarily used for?",
+        correct: ["Carrying sequential information from previous time steps to the current step."],
+        wrong: [
+          "Storing the raw vocabulary index of every word in the corpus.",
+          "Replacing the need for an output activation function.",
+          "Randomly shuffling token order before each layer.",
+          "Computing global IDF weights across documents."
+        ]
+      },
+      {
+        id: 17,
+        type: 1,
+        q: "Which two gates are central to a standard GRU cell?",
+        correct: ["Update gate and reset gate"],
+        wrong: [
+          "Input gate and output gate",
+          "Forget gate and attention gate",
+          "Pooling gate and dropout gate",
+          "Filter gate and stride gate"
+        ]
+      },
+      {
+        id: 18,
+        type: 1,
+        q: "In a Keras Embedding(10000, 128) layer, what does 128 represent?",
+        correct: ["The dimensionality (length) of each dense word embedding vector."],
+        wrong: [
+          "The maximum number of words in the vocabulary.",
+          "The maximum length of each input sentence.",
+          "The batch size used during model training.",
+          "The number of output sentiment classes."
+        ]
+      },
+      {
+        id: 19,
+        type: 1,
+        q: "What does batch_size=32 mean in model.fit(..., batch_size=32)?",
+        correct: ["The model processes 32 training samples before each weight update."],
+        wrong: [
+          "The model trains for exactly 32 epochs in total.",
+          "The model uses only 32 samples from the entire dataset.",
+          "Each hidden layer is restricted to 32 neurons.",
+          "Validation is performed once every 32 epochs."
+        ]
+      },
+      {
+        id: 20,
+        type: 1,
+        q: "Which activation function is commonly used in the output layer for mutually exclusive three-class sentiment classification?",
+        correct: ["Softmax"],
+        wrong: ["ReLU", "Tanh", "Linear", "Leaky ReLU"]
+      },
+
+      // === PART B: 15 TWO-ANSWER QUESTIONS (type: 2) ===
+      {
+        id: 21,
+        type: 2,
+        q: "What two features characterize TF-IDF?",
+        correct: [
+          "It increases weight for terms that appear frequently within a specific document (TF).",
+          "It reduces weight for terms that appear across many documents in the corpus (IDF)."
+        ],
+        wrong: [
+          "It preserves the exact grammatical order of all words in a sentence.",
+          "It assigns higher weights to common stop words like 'the' and 'and'.",
+          "It produces contextual neural embeddings that change per sentence.",
+          "It ignores document frequency completely and only counts raw occurrences."
+        ]
+      },
+      {
+        id: 22,
+        type: 2,
+        q: "What are two useful text-cleaning operations for customer reviews?",
+        correct: [
+          "Converting text to lowercase to standardize word forms.",
+          "Removing punctuation, HTML tags, URLs, or extra whitespace."
+        ],
+        wrong: [
+          "Deleting all sentiment-bearing adjectives from every review.",
+          "Replacing every word with its character length.",
+          "Shuffling all words randomly before sentiment labeling.",
+          "Duplicating every review row to balance text length."
+        ]
+      },
+      {
+        id: 23,
+        type: 2,
+        q: "A dataset contains age and annual income. How can feature scaling and the choice of K each affect KNN classification?",
+        correct: [
+          "Feature scaling prevents larger-scale features like annual income from dominating distance calculations.",
+          "A very small K increases sensitivity to noise, while a very large K can oversmooth class boundaries."
+        ],
+        wrong: [
+          "Feature scaling has no effect on Euclidean distance in KNN.",
+          "Larger K always guarantees 100% training and test accuracy.",
+          "KNN ignores numerical features unless they are converted to text.",
+          "Choosing K = 1 always prevents overfitting on noisy data."
+        ]
+      },
+      {
+        id: 24,
+        type: 2,
+        q: "What does precision measure, and what does recall measure?",
+        correct: [
+          "Precision measures the proportion of predicted positives that are actually positive.",
+          "Recall measures the proportion of actual positives that are correctly identified."
+        ],
+        wrong: [
+          "Precision measures the proportion of all samples classified correctly.",
+          "Recall measures the proportion of predicted negatives that are actually negative.",
+          "Precision ignores false positives completely.",
+          "Recall ignores false negatives completely."
+        ]
+      },
+      {
+        id: 25,
+        type: 2,
+        q: 'Consider: response = youtube.commentThreads().list(part="snippet", videoId=video_id, maxResults=100).execute(). What do the videoId and maxResults parameters control?',
+        correct: [
+          "videoId specifies which YouTube video's comment threads to retrieve.",
+          "maxResults sets the maximum number of comment threads returned per response page."
+        ],
+        wrong: [
+          "videoId specifies the developer's personal API key.",
+          "maxResults limits the total number of characters allowed in each comment.",
+          "videoId filters comments by the viewer's country.",
+          "maxResults automatically fetches all pages in a single response without pagination."
+        ]
+      },
+      {
+        id: 26,
+        type: 2,
+        q: 'Consider: comment = item["snippet"]["topLevelComment"]["snippet"]. Which two fields could you read from this comment snippet?',
+        correct: [
+          "textDisplay (the displayed comment text)",
+          "likeCount (the number of likes on the comment)"
+        ],
+        wrong: [
+          "nextPageToken (the pagination token for the next request)",
+          "totalReplyCount (stored on the parent thread snippet, not topLevelComment)",
+          "developerKey (the YouTube API authentication key)",
+          "maxResults (the API query page size parameter)"
+        ]
+      },
+      {
+        id: 27,
+        type: 2,
+        q: "When retrieving a large number of YouTube comments, how do you tell whether another page is available, and how do you request it?",
+        correct: [
+          "Check whether the API response contains a nextPageToken field.",
+          "Pass that nextPageToken value as the pageToken parameter in the next request."
+        ],
+        wrong: [
+          "Increment maxResults beyond 100 until all comments fit in one call.",
+          "Check whether totalReplyCount equals zero on the last item.",
+          "Pass the last comment's textDisplay as the videoId parameter.",
+          "Re-call build() with a new API version number for each page."
+        ]
+      },
+      {
+        id: 28,
+        type: 2,
+        q: "A researcher wants to represent words based on their relationships across a large text collection. What are two features of GloVe that explain how it represents words?",
+        correct: [
+          "It uses global word-word co-occurrence statistics aggregated across the entire corpus.",
+          "It maps each word to a static dense vector where semantic relationships appear as vector directions."
+        ],
+        wrong: [
+          "It generates a different vector for the same word in every sentence.",
+          "It relies solely on a bidirectional Transformer encoder.",
+          "It represents words as sparse one-hot vectors of vocabulary length.",
+          "It requires labeled sentiment classes to learn initial word vectors."
+        ]
+      },
+      {
+        id: 29,
+        type: 2,
+        q: "A developer uses pretrained BERT embeddings for a customer-review classification project. What architecture does BERT use, and how does context affect its embeddings?",
+        correct: [
+          "BERT uses a Transformer encoder architecture with bidirectional self-attention.",
+          "Its embeddings are contextual, meaning a word's vector changes based on surrounding words on both sides."
+        ],
+        wrong: [
+          "BERT uses a unidirectional left-to-right recurrent network.",
+          "BERT assigns every word a single static vector regardless of context.",
+          "BERT uses only 1D convolutional layers without attention.",
+          "BERT computes word vectors strictly from global co-occurrence matrices."
+        ]
+      },
+      {
+        id: 30,
+        type: 2,
+        q: 'Consider the word "cold" in the following sentences: (1) The weather is cold today. (2) She caught a cold yesterday. How does ELMo represent “cold” in each sentence, and why?',
+        correct: [
+          "ELMo produces two different vector representations for “cold” across the two sentences.",
+          "It uses deep bidirectional LSTM layers to compute token representations from the full sentence context."
+        ],
+        wrong: [
+          "ELMo assigns the exact same static vector to “cold” in both sentences.",
+          "ELMo ignores the words after “cold” and reads strictly left-to-right.",
+          "ELMo represents “cold” using a global co-occurrence count lookup table.",
+          "ELMo removes polysemous words during preprocessing before encoding."
+        ]
+      },
+      {
+        id: 31,
+        type: 2,
+        q: "What are two ways BERT processes input text?",
+        correct: [
+          "It splits text into subword tokens using WordPiece tokenization.",
+          "It attends to left and right context simultaneously via bidirectional self-attention."
+        ],
+        wrong: [
+          "It processes tokens strictly sequentially one step at a time with an RNN.",
+          "It discards all subword information and replaces rare words with zeros.",
+          "It reads text only from left to right without seeing future tokens.",
+          "It converts text directly into unigram TF-IDF counts before the encoder."
+        ]
+      },
+      {
+        id: 32,
+        type: 2,
+        q: "What are two characteristics of the GloVe training objective?",
+        correct: [
+          "It trains word vectors so their dot product approximates the logarithm of their co-occurrence count.",
+          "It applies a weighting function to limit the influence of very frequent word pairs."
+        ],
+        wrong: [
+          "It predicts masked tokens inside sentences using cross-entropy loss.",
+          "It maximizes the margin between positive and negative sentiment classes.",
+          "It updates vectors only from immediately adjacent bigrams without global counts.",
+          "It assigns equal infinite weight to zero co-occurrence pairs."
+        ]
+      },
+      {
+        id: 33,
+        type: 2,
+        q: 'Consider Conv1D(64, 3, activation="relu"). What do 64 and 3 specify?',
+        correct: [
+          "64 specifies the number of convolutional filters (output channels).",
+          "3 specifies the kernel size (a window of 3 consecutive tokens)."
+        ],
+        wrong: [
+          "64 specifies the input vocabulary size.",
+          "3 specifies the number of output sentiment classes.",
+          "64 specifies the training batch size.",
+          "3 specifies the number of recurrent hidden layers."
+        ]
+      },
+      {
+        id: 34,
+        type: 2,
+        q: "What are two characteristics of a GRU?",
+        correct: [
+          "It uses update and reset gates to regulate information flow and mitigate vanishing gradients.",
+          "It has fewer parameters than an LSTM because it does not maintain a separate cell state."
+        ],
+        wrong: [
+          "It uses three separate gates (input, forget, output) plus a separate memory cell.",
+          "It processes text using fixed-width convolutional filters instead of recurrence.",
+          "It cannot process variable-length sequences.",
+          "It produces static word vectors without hidden states."
+        ]
+      },
+      {
+        id: 35,
+        type: 2,
+        q: "What are two practices that make a comparison of CNN, RNN and GRU sentiment models fair?",
+        correct: [
+          "Using the exact same train, validation, and test splits and preprocessing pipeline for all models.",
+          "Evaluating all models with the same metrics and comparable embeddings or training budgets."
+        ],
+        wrong: [
+          "Evaluating each model on a different randomly sampled test set.",
+          "Tuning hyperparameters extensively for only one model while leaving others unconfigured.",
+          "Giving one model access to test labels during preprocessing.",
+          "Comparing only training accuracy while ignoring validation and test performance."
+        ]
+      },
+
+      // === PART C: 15 THREE-ANSWER QUESTIONS (type: 3) ===
+      {
+        id: 36,
+        type: 3,
+        q: "For the sentence “Machine learning improves data analysis”, how many contiguous word-level unigrams, bigrams and trigrams are there?",
+        correct: [
+          "5 contiguous word-level unigrams",
+          "4 contiguous word-level bigrams",
+          "3 contiguous word-level trigrams"
+        ],
+        wrong: [
+          "6 contiguous word-level unigrams",
+          "5 contiguous word-level bigrams",
+          "2 contiguous word-level trigrams",
+          "4 contiguous word-level unigrams",
+          "1 contiguous word-level trigram"
+        ]
+      },
+      {
+        id: 37,
+        type: 3,
+        q: "What are three applications of text analytics?",
+        correct: [
+          "Sentiment analysis of customer reviews and social media",
+          "Spam detection and email filtering",
+          "Topic modeling and automatic document categorization"
+        ],
+        wrong: [
+          "Hardware disk partitioning on local servers",
+          "Measuring physical network cable voltage",
+          "Compressing raw video frames into MP4 streams",
+          "Assigning IPv4 subnet masks to routers",
+          "Calibrating GPU fan speeds"
+        ]
+      },
+      {
+        id: 38,
+        type: 3,
+        q: "How does Bag-of-Words represent a document, how does it handle word order, and how does TF-IDF weight terms?",
+        correct: [
+          "Bag-of-Words represents a document as a vector of word counts over a vocabulary.",
+          "Bag-of-Words ignores word order and grammatical structure.",
+          "TF-IDF weights terms higher when they are frequent in a document but rare across the corpus."
+        ],
+        wrong: [
+          "Bag-of-Words preserves exact word order using recurrent hidden states.",
+          "TF-IDF assigns the highest weight to words appearing in every document.",
+          "Bag-of-Words encodes each document as a single scalar integer.",
+          "TF-IDF removes all rare domain-specific terms automatically.",
+          "Bag-of-Words requires pretrained Transformer encoders to count words."
+        ]
+      },
+      {
+        id: 39,
+        type: 3,
+        q: "A binary classifier produces TP = 40, TN = 45, FP = 5 and FN = 10. What are its accuracy, recall and precision?",
+        correct: [
+          "Accuracy is 0.85 (85%).",
+          "Recall is 0.80 (80%).",
+          "Precision is approximately 0.889 (88.9%, or 40/45)."
+        ],
+        wrong: [
+          "Accuracy is 0.80 (80%).",
+          "Recall is 0.889 (88.9%).",
+          "Precision is 0.80 (80%).",
+          "Accuracy is 0.90 (90%).",
+          "Precision is 0.75 (75%)."
+        ]
+      },
+      {
+        id: 40,
+        type: 3,
+        q: "What are three appropriate practices for comparing sentiment classifiers?",
+        correct: [
+          "Using the exact same train, validation, and test split across all classifiers.",
+          "Reporting multiple metrics such as accuracy, precision, recall, and macro F1-score.",
+          "Fitting vectorizers or scalers only on the training set to prevent data leakage."
+        ],
+        wrong: [
+          "Fitting TF-IDF on the combined train and test data before splitting.",
+          "Comparing models solely on training set accuracy.",
+          "Evaluating each classifier on a different subset of reviews.",
+          "Dropping minority classes from the test set to inflate accuracy.",
+          "Selecting the model with the highest number of parameters without testing."
+        ]
+      },
+      {
+        id: 41,
+        type: 3,
+        q: "A model has class-wise F1-scores of 0.90, 0.60 and 0.75 for positive, neutral and negative sentiment. What is the macro F1-score, and which classes have the highest and lowest F1-scores?",
+        correct: [
+          "The macro F1-score is 0.75.",
+          "The positive class has the highest F1-score (0.90).",
+          "The neutral class has the lowest F1-score (0.60)."
+        ],
+        wrong: [
+          "The macro F1-score is 0.80.",
+          "The macro F1-score is 0.70.",
+          "The negative class has the lowest F1-score.",
+          "The neutral class has the highest F1-score.",
+          "The negative class has the highest F1-score."
+        ]
+      },
+      {
+        id: 42,
+        type: 3,
+        q: 'Consider the Python code: for item in response["items"]: comment = item["snippet"]["topLevelComment"]["snippet"]; text = comment["textDisplay"]; likes = comment["likeCount"]; replies = item["snippet"]["totalReplyCount"]. Which three attributes does the code extract from each item?',
+        correct: [
+          "The displayed text of the top-level comment (textDisplay).",
+          "The number of likes on the top-level comment (likeCount).",
+          "The total number of replies to the comment thread (totalReplyCount)."
+        ],
+        wrong: [
+          "The author's channel ID (authorChannelId).",
+          "The comment's publication timestamp (publishedAt).",
+          "The next page token (nextPageToken).",
+          "The video's total view count (viewCount).",
+          "The video's title (title)."
+        ]
+      },
+      {
+        id: 43,
+        type: 3,
+        q: "A YouTube analysis stores comment text, likes, publication date, reply count and video ID. What are three analysis steps you could carry out using these data?",
+        correct: [
+          "Performing sentiment or topic analysis on the comment text.",
+          "Tracking comment volume or sentiment trends over time using the publication date.",
+          "Analyzing audience engagement using likes and reply counts across videos."
+        ],
+        wrong: [
+          "Computing each commenter's private residential address.",
+          "Modifying the YouTube video's resolution using the video ID.",
+          "Recovering deleted private user passwords from like counts.",
+          "Measuring the viewer's internet bandwidth speed from reply counts.",
+          "Rewriting the video's audio track from publication dates."
+        ]
+      },
+      {
+        id: 44,
+        type: 3,
+        q: "What are three characteristics of traditional GloVe embeddings?",
+        correct: [
+          "They are static, giving each word one fixed vector regardless of context.",
+          "They are learned from global word-word co-occurrence statistics.",
+          "They represent words as dense, low-dimensional continuous vectors capturing semantic similarity."
+        ],
+        wrong: [
+          "They generate different vectors for the same word depending on sentence context.",
+          "They use bidirectional Transformer self-attention layers during inference.",
+          "They represent words as high-dimensional sparse binary vectors.",
+          "They require supervised sentiment labels during pre-training.",
+          "They tokenize text into WordPiece subwords with [CLS] and [SEP] tokens."
+        ]
+      },
+      {
+        id: 45,
+        type: 3,
+        q: "A researcher compares the word “bank” in “She deposited money at the bank” and “They sat beside the river bank.” How would GloVe, ELMo and BERT each represent “bank” in these two sentences?",
+        correct: [
+          "GloVe assigns the exact same static vector to “bank” in both sentences.",
+          "ELMo produces different contextual vectors for “bank” using bidirectional LSTM layers.",
+          "BERT produces different contextual vectors for “bank” using bidirectional Transformer self-attention."
+        ],
+        wrong: [
+          "GloVe produces different vectors for “bank” depending on surrounding words.",
+          "ELMo assigns the exact same static vector to “bank” in both sentences.",
+          "BERT assigns the exact same static vector to “bank” in both sentences.",
+          "All three models assign identical vectors to “bank” in both sentences.",
+          "BERT uses only left-to-right context and cannot distinguish the two meanings."
+        ]
+      },
+      {
+        id: 46,
+        type: 3,
+        q: "What are three differences among GloVe, ELMo and BERT?",
+        correct: [
+          "GloVe produces static embeddings, whereas ELMo and BERT produce contextualized embeddings.",
+          "ELMo uses bidirectional LSTM layers, whereas BERT uses a Transformer encoder architecture.",
+          "GloVe relies on global co-occurrence statistics, whereas BERT is pre-trained with masked language modeling and subword tokenization."
+        ],
+        wrong: [
+          "GloVe is contextual, whereas BERT and ELMo are static.",
+          "ELMo uses a Transformer encoder, whereas BERT uses a simple RNN.",
+          "All three models use identical global co-occurrence matrix factorization.",
+          "GloVe requires more GPU memory at inference than fine-tuned BERT.",
+          "BERT cannot handle out-of-vocabulary words because it lacks subword tokenization."
+        ]
+      },
+      {
+        id: 47,
+        type: 3,
+        q: "A team plans to use pretrained GloVe, ELMo and BERT features in a sentiment classifier. What three factors should the team consider when choosing among these features?",
+        correct: [
+          "Available computational resources, memory, and inference latency requirements.",
+          "Task complexity and how strongly performance depends on contextual word meaning.",
+          "Dataset size and the trade-off between lightweight feature extraction and fine-tuning."
+        ],
+        wrong: [
+          "The brand of monitor used to view the training logs.",
+          "Whether the dataset is stored in alphabetical order by filename.",
+          "Replacing the test set with the training set for faster convergence.",
+          "Using a different evaluation metric for each embedding method.",
+          "Ensuring every embedding vector has the exact same dimensionality by deleting features."
+        ]
+      },
+      {
+        id: 48,
+        type: 3,
+        q: 'Consider a Keras model with Embedding(10000, 128), GRU(64), and Dense(3, activation="softmax"). What do the Embedding parameters specify, how many units does the GRU have, and how many classes does the model predict?',
+        correct: [
+          "Embedding(10000, 128) specifies a vocabulary size of 10,000 and 128-dimensional word vectors.",
+          "The GRU layer has 64 recurrent units.",
+          "The model predicts 3 mutually exclusive classes."
+        ],
+        wrong: [
+          "Embedding(10000, 128) specifies 128 vocabulary words and 10,000-dimensional vectors.",
+          "The GRU layer has 128 recurrent units.",
+          "The model predicts 64 classes.",
+          "The model predicts only 2 binary classes.",
+          "The GRU layer has 3 recurrent units."
+        ]
+      },
+      {
+        id: 49,
+        type: 3,
+        q: "A researcher evaluates five embedding methods with three neural architectures. How many combinations are there, how should their test data be chosen, and what could be compared alongside predictive performance?",
+        correct: [
+          "There are 15 combinations in total (5 × 3).",
+          "All combinations should be evaluated on the exact same held-out test set.",
+          "Training time, inference speed, and memory/computational cost can be compared alongside predictive performance."
+        ],
+        wrong: [
+          "There are 8 combinations in total (5 + 3).",
+          "Each combination should be evaluated on a different random test split.",
+          "Only training loss should be compared, ignoring runtime and test metrics.",
+          "There are 25 combinations in total.",
+          "The test set should be included in training to stabilize all 15 models."
+        ]
+      },
+      {
+        id: 50,
+        type: 3,
+        q: "A three-class sentiment classifier produces the following results: 30 positive reviews are correctly classified, 20 neutral reviews are correctly classified, and 25 negative reviews are correctly classified. It also misclassifies 5 positive, 10 neutral and 5 negative reviews. How many reviews did the classifier classify correctly, how many did it misclassify, and how many were there in total?",
+        correct: [
+          "75 reviews were classified correctly (30 + 20 + 25).",
+          "20 reviews were misclassified (5 + 10 + 5).",
+          "There were 95 reviews in total (75 + 20)."
+        ],
+        wrong: [
+          "70 reviews were classified correctly.",
+          "25 reviews were misclassified.",
+          "There were 100 reviews in total.",
+          "80 reviews were classified correctly.",
+          "15 reviews were misclassified."
+        ]
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const STORAGE_KEYS = {
+      BOOKMARKS: 'bd_midterm2_bookmarks_v1',
+      MISTAKES: 'bd_midterm2_mistakes_v1'
+    };
+
+    // =========================================================================
+    // 2. UTILITY FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(raw, shuffleOptions = true) {
+      const all = [
+        ...raw.correct.map(text => ({ text, isCorrect: true })),
+        ...raw.wrong.map(text => ({ text, isCorrect: false }))
+      ];
+      return {
+        id: raw.id,
+        type: raw.type,
+        q: raw.q,
+        options: shuffleOptions ? shuffleArray(all) : all
+      };
+    }
+
+    function isSelectionExactCorrect(item, selectedIndices) {
+      if (!selectedIndices || selectedIndices.length === 0) return false;
+      const correctIndices = item.options
+        .map((opt, idx) => (opt.isCorrect ? idx : -1))
+        .filter(idx => idx !== -1);
+      if (selectedIndices.length !== correctIndices.length) return false;
+      return correctIndices.every(idx => selectedIndices.includes(idx));
+    }
+
+    function renderTypeBadge(type) {
+      if (type === 1) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-[#2563EB] border border-blue-200">1 дұрыс жауап</span>`;
+      }
+      if (type === 2) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">2 дұрыс жауапты таңдаңыз</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFFBEB] text-[#D97706] border border-amber-200">3 дұрыс жауапты таңдаңыз</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function loadStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('localStorage error:', e);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function showModal({ title, message, confirmText = 'Растау', onConfirm }) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      confirmBtn.textContent = confirmText;
+
+      const close = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+
+      confirmBtn.onclick = () => {
+        close();
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = close;
+      overlay.onclick = (e) => {
+        if (e.target === overlay) close();
+      };
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'practice', // 'practice' | 'exam' | 'mistakes' | 'bank'
+      bookmarks: new Set(loadStorage(STORAGE_KEYS.BOOKMARKS, [])),
+      savedMistakes: new Set(loadStorage(STORAGE_KEYS.MISTAKES, [])),
+
+      // Practice Mode
+      practice: {
+        filter: 'all', // 'all' | 'multi' | 'type1' | 'type2' | 'type3' | 'bookmarks'
+        shuffleQuestions: false,
+        shuffleVariants: true,
+        queue: [],
+        currentIndex: 0,
+        selections: {}, // { [queueIndex]: number[] }
+        checked: {},    // { [queueIndex]: boolean }
+        showGrid: true
+      },
+
+      // Exam Mode
+      exam: {
+        phase: 'setup', // 'setup' | 'running' | 'results'
+        pool: 'all',    // 'all' | 'multi' | 'type1' | 'mixed'
+        count: 25,      // 15 | 25 | 35 | 'all'
+        minutes: 40,    // 20 | 40 | 60 | 0
+        queue: [],
+        currentIndex: 0,
+        selections: {}, // { [queueIndex]: number[] }
+        showGrid: true,
+        startTime: null,
+        elapsedSeconds: 0,
+        remainingSeconds: 0,
+        timerId: null,
+        reviewFilter: 'all', // 'all' | 'wrong' | 'correct'
+        lastMissedIds: []
+      },
+
+      // Mistakes Mode
+      mistakes: {
+        sourceLabel: 'Барлық сақталған қателер',
+        queue: [],
+        selected: [],   // number[] for queue[0]
+        checked: false,
+        totalStarted: 0,
+        resolvedCount: 0,
+        isExamDrill: false
+      },
+
+      // Question Bank
+      bank: {
+        search: '',
+        filter: 'all', // 'all' | 'type1' | 'type2' | 'type3' | 'bookmarks'
+        hideAnswers: false,
+        revealedIds: new Set()
+      }
+    };
+
+    // =========================================================================
+    // 4. BOOKMARKS & MISTAKES PERSISTENCE
+    // =========================================================================
+    function persistMistakes() {
+      saveStorage(STORAGE_KEYS.MISTAKES, Array.from(state.savedMistakes));
+      updateMistakesBadge();
+    }
+
+    function addMistakeId(id) {
+      state.savedMistakes.add(id);
+      persistMistakes();
+    }
+
+    function removeMistakeId(id) {
+      state.savedMistakes.delete(id);
+      persistMistakes();
+    }
+
+    function updateMistakesBadge() {
+      const badge = document.getElementById('mistakesNavBadge');
+      const count = state.savedMistakes.size;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks.has(id)) {
+        state.bookmarks.delete(id);
+        showToast('Қиын сұрақтардан алынды');
+      } else {
+        state.bookmarks.add(id);
+        showToast('Қиын сұрақтарға сақталды ★');
+      }
+      saveStorage(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
+      render();
+    }
+
+    // =========================================================================
+    // 5. PRACTICE MODE ("ДАЙЫНДЫҚ")
+    // =========================================================================
+    function getFilteredRawQuestions(filterKey) {
+      if (filterKey === 'multi') return RAW_QUESTIONS.filter(q => q.type === 2 || q.type === 3);
+      if (filterKey === 'type1') return RAW_QUESTIONS.filter(q => q.type === 1);
+      if (filterKey === 'type2') return RAW_QUESTIONS.filter(q => q.type === 2);
+      if (filterKey === 'type3') return RAW_QUESTIONS.filter(q => q.type === 3);
+      if (filterKey === 'bookmarks') return RAW_QUESTIONS.filter(q => state.bookmarks.has(q.id));
+      return [...RAW_QUESTIONS];
+    }
+
+    function initPractice() {
+      const p = state.practice;
+      const source = getFilteredRawQuestions(p.filter);
+      const list = p.shuffleQuestions ? shuffleArray(source) : source;
+      p.queue = list.map(q => prepareQuestion(q, p.shuffleVariants));
+      p.currentIndex = 0;
+      p.selections = {};
+      p.checked = {};
+    }
+
+    function handlePracticeOptionClick(optIdx) {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        p.selections[p.currentIndex] = [optIdx];
+        p.checked[p.currentIndex] = true;
+        if (!isSelectionExactCorrect(item, [optIdx])) {
+          addMistakeId(item.id);
+        }
+        render();
+      } else {
+        const curr = p.selections[p.currentIndex] ? [...p.selections[p.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        p.selections[p.currentIndex] = curr;
+        render();
+      }
+    }
+
+    function checkPracticeMultiAnswer() {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      const sel = p.selections[p.currentIndex] || [];
+      if (sel.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      p.checked[p.currentIndex] = true;
+      if (!isSelectionExactCorrect(item, sel)) {
+        addMistakeId(item.id);
+      }
+      render();
+    }
+
+    function renderPractice() {
+      const p = state.practice;
+      const filters = [
+        { key: 'all', label: 'Барлығы (50)' },
+        { key: 'multi', label: 'Тек 2–3 жауапты (30)' },
+        { key: 'type1', label: '1 жауапты (20)' },
+        { key: 'type2', label: '2 жауапты (15)' },
+        { key: 'type3', label: '3 жауапты (15)' },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${state.bookmarks.size})` }
+      ];
+
+      const checkedCount = Object.keys(p.checked).length;
+      const progressPct = p.queue.length ? Math.round((checkedCount / p.queue.length) * 100) : 0;
+
+      return `
+        <div class="space-y-5">
+          <!-- Filter & Controls Card -->
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setPracticeFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${p.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50 hover:text-[#111827]'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
+              <div class="flex flex-wrap items-center gap-4">
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleQuestions ? 'checked' : ''} onchange="togglePracticeShuffleQ(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Сұрақтарды араластыру</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleVariants ? 'checked' : ''} onchange="togglePracticeShuffleV(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Нұсқаларды араластыру</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="togglePracticeGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${p.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="initPractice(); render();"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  Қайта бастау
+                </button>
+              </div>
+            </div>
+
+            ${p.queue.length > 0 ? `
+              <div>
+                <div class="flex items-center justify-between text-xs text-[#4B5563] mb-1.5">
+                  <span>Сұрақ ${p.currentIndex + 1} / ${p.queue.length}</span>
+                  <span>Тексерілді: ${checkedCount} (${progressPct}%)</span>
+                </div>
+                <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${p.queue.length === 0 ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center">
+              <p class="text-sm text-[#4B5563] mb-4">Бұл бөлімде сұрақтар жоқ. Қиын сұрақтарды ★ белгісімен сақтаңыз.</p>
+              <button type="button" onclick="setPracticeFilter('all')"
+                class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700">
+                Барлық сұрақтарға оралу
+              </button>
+            </div>
+          ` : `
+            ${renderPracticeCard()}
+            ${p.showGrid ? renderPracticeNavigator() : ''}
+          `}
+        </div>
+      `;
+    }
+
+    function renderPracticeCard() {
+      const p = state.practice;
+      const item = p.queue[p.currentIndex];
+      const selected = p.selections[p.currentIndex] || [];
+      const isChecked = !!p.checked[p.currentIndex];
+      const isCorrect = isChecked && isSelectionExactCorrect(item, selected);
+      const isBookmarked = state.bookmarks.has(item.id);
+
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+          <!-- Card Top Meta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[#4B5563]">#${item.id}</span>
+              ${renderTypeBadge(item.type)}
+            </div>
+            <button type="button" onclick="toggleBookmark(${item.id})"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${isBookmarked
+                ? 'border-[#D97706] bg-[#FFFBEB] text-[#D97706]'
+                : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50'}">
+              ${isBookmarked ? '★ Қиын сұрақта' : '☆ Қиын сұраққа қосу'}
+            </button>
+          </div>
+
+          <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+            ${escapeHtml(item.q)}
+          </h2>
+
+          ${item.type > 1 && !isChecked ? `
+            <div class="mb-3 text-xs font-semibold text-[#4B5563]">
+              Таңдалды: <span class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'} font-bold">${selected.length} / ${item.type}</span>
+            </div>
+          ` : ''}
+
+          <!-- Options -->
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => renderOptionButton({
+              opt,
+              idx,
+              type: item.type,
+              isSelected: selected.includes(idx),
+              isChecked,
+              onClickAttr: `handlePracticeOptionClick(${idx})`
+            })).join('')}
+          </div>
+
+          <!-- Multi-select Check Button -->
+          ${item.type > 1 && !isChecked ? `
+            <div class="mt-5">
+              <button type="button" onclick="checkPracticeMultiAnswer()"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Жауапты тексеру
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Feedback Banner -->
+          ${isChecked ? `
+            <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${isCorrect
+              ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+              : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+              <span>${isCorrect ? '✓ Барлық дұрыс жауаптар дәл таңдалды!' : '✕ Қате. Дұрыс жауаптар жасыл түспен белгіленді.'}</span>
+              ${!isCorrect ? '<span class="text-xs px-2.5 py-1 rounded-full bg-white border border-[#DC2626]/30 text-[#DC2626]">Қатемен жұмысқа қосылды</span>' : ''}
+            </div>
+          ` : ''}
+
+          <!-- Prev / Next -->
+          <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+            <button type="button" onclick="practicePrev()" ${p.currentIndex === 0 ? 'disabled' : ''}
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              ← Артқа
+            </button>
+            <button type="button" onclick="practiceNext()" ${p.currentIndex === p.queue.length - 1 ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              Келесі →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOptionButton({ opt, idx, type, isSelected, isChecked, onClickAttr }) {
+      let btnCls = 'border-[#E5E7EB] bg-white hover:bg-gray-50';
+      let indicator = '';
+      let rightLabel = '';
+
+      if (!isChecked) {
+        if (isSelected) {
+          btnCls = 'border-[#2563EB] bg-blue-50/40 ring-1 ring-[#2563EB]';
+        }
+        if (type === 1) {
+          indicator = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${LETTERS[idx]}</span>`;
+        } else {
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-transparent border-gray-300'}">✓</span>`;
+        }
+      } else {
+        if (opt.isCorrect && isSelected) {
+          btnCls = 'border-[#16A34A] bg-[#F0FDF4] ring-1 ring-[#16A34A]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#16A34A] text-white">✓</span>`;
+        } else if (!opt.isCorrect && isSelected) {
+          btnCls = 'border-[#DC2626] bg-[#FEF2F2] ring-1 ring-[#DC2626]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#DC2626] text-white">✕</span>`;
+        } else if (opt.isCorrect && !isSelected) {
+          btnCls = 'border-2 border-[#16A34A] bg-white';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#16A34A] text-[#16A34A] bg-[#F0FDF4]">✓</span>`;
+          rightLabel = `<span class="text-xs font-bold text-[#16A34A] bg-[#F0FDF4] px-2 py-0.5 rounded-md border border-[#16A34A]/30 shrink-0">Дұрыс жауап</span>`;
+        } else {
+          btnCls = 'border-[#E5E7EB] bg-white opacity-55';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#E5E7EB] text-[#4B5563]">${LETTERS[idx]}</span>`;
+        }
+      }
+
+      return `
+        <button type="button" onclick="${onClickAttr}" ${isChecked ? 'disabled' : ''}
+          class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnCls}">
+          <div class="flex items-center gap-3 min-w-0">
+            ${indicator}
+            <span class="text-sm sm:text-[15px] font-medium text-[#111827] leading-snug">${escapeHtml(opt.text)}</span>
+          </div>
+          ${rightLabel}
+        </button>
+      `;
+    }
+
+    function renderPracticeNavigator() {
+      const p = state.practice;
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+          <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+          <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+            ${p.queue.map((item, idx) => {
+              const isChecked = !!p.checked[idx];
+              const isCorrect = isChecked && isSelectionExactCorrect(item, p.selections[idx] || []);
+              let cls = 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+              if (isChecked) {
+                cls = isCorrect
+                  ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]'
+                  : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]';
+              }
+              if (idx === p.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+              return `
+                <button type="button" onclick="goToPracticeIndex(${idx})"
+                  class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPracticeFilter(f) { state.practice.filter = f; initPractice(); render(); }
+    function togglePracticeShuffleQ(v) { state.practice.shuffleQuestions = v; initPractice(); render(); }
+    function togglePracticeShuffleV(v) { state.practice.shuffleVariants = v; initPractice(); render(); }
+    function togglePracticeGrid() { state.practice.showGrid = !state.practice.showGrid; render(); }
+    function practicePrev() { if (state.practice.currentIndex > 0) { state.practice.currentIndex--; render(); } }
+    function practiceNext() { if (state.practice.currentIndex < state.practice.queue.length - 1) { state.practice.currentIndex++; render(); } }
+    function goToPracticeIndex(i) { state.practice.currentIndex = i; render(); }
+
+    // =========================================================================
+    // 6. EXAM MODE ("ЕМТИХАН")
+    // =========================================================================
+    function buildExamQueue() {
+      const e = state.exam;
+      if (e.pool === 'mixed') {
+        const p1 = shuffleArray(RAW_QUESTIONS.filter(q => q.type === 1)).slice(0, 10);
+        const p2 = shuffleArray(RAW_QUESTIONS.filter(q => q.type === 2)).slice(0, 10);
+        const p3 = shuffleArray(RAW_QUESTIONS.filter(q => q.type === 3)).slice(0, 10);
+        return shuffleArray([...p1, ...p2, ...p3]).map(q => prepareQuestion(q, true));
+      }
+      const poolList = getFilteredRawQuestions(e.pool);
+      const shuffled = shuffleArray(poolList);
+      const limit = e.count === 'all' ? shuffled.length : Math.min(e.count, shuffled.length);
+      return shuffled.slice(0, limit).map(q => prepareQuestion(q, true));
+    }
+
+    function startExam() {
+      const e = state.exam;
+      e.queue = buildExamQueue();
+      e.currentIndex = 0;
+      e.selections = {};
+      e.showGrid = true;
+      e.phase = 'running';
+      e.startTime = Date.now();
+      e.elapsedSeconds = 0;
+      e.remainingSeconds = e.minutes * 60;
+      e.reviewFilter = 'all';
+      e.lastMissedIds = [];
+
+      clearInterval(e.timerId);
+      e.timerId = setInterval(() => {
+        e.elapsedSeconds = Math.floor((Date.now() - e.startTime) / 1000);
+        if (e.minutes > 0) {
+          e.remainingSeconds = Math.max(0, e.minutes * 60 - e.elapsedSeconds);
+          const el = document.getElementById('examTimerDisplay');
+          if (el) {
+            el.textContent = formatTime(e.remainingSeconds);
+            if (e.remainingSeconds <= 60) el.classList.add('text-[#DC2626]');
+          }
+          if (e.remainingSeconds <= 0) finishExam(true);
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function handleExamOptionClick(optIdx) {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        e.selections[e.currentIndex] = [optIdx];
+      } else {
+        const curr = e.selections[e.currentIndex] ? [...e.selections[e.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        if (curr.length === 0) delete e.selections[e.currentIndex];
+        else e.selections[e.currentIndex] = curr;
+      }
+      render();
+    }
+
+    function requestFinishExam() {
+      const e = state.exam;
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const unanswered = e.queue.length - answeredCount;
+      showModal({
+        title: 'Емтиханды аяқтау',
+        message: unanswered > 0
+          ? `Сізде жауап берілмеген ${unanswered} сұрақ қалды. Емтиханды аяқтап, нәтижені көргіңіз келе ме?`
+          : 'Барлық сұрақтарға жауап берілді. Емтиханды аяқтауды растайсыз ба?',
+        confirmText: 'Аяқтау',
+        onConfirm: () => finishExam(false)
+      });
+    }
+
+    function finishExam(autoSubmitted = false) {
+      const e = state.exam;
+      clearInterval(e.timerId);
+      e.timerId = null;
+      e.elapsedSeconds = e.startTime ? Math.floor((Date.now() - e.startTime) / 1000) : 0;
+      e.phase = 'results';
+
+      const missedIds = [];
+      e.queue.forEach((item, idx) => {
+        const sel = e.selections[idx] || [];
+        if (!isSelectionExactCorrect(item, sel)) {
+          missedIds.push(item.id);
+          state.savedMistakes.add(item.id);
+        }
+      });
+
+      e.lastMissedIds = missedIds;
+      persistMistakes();
+
+      if (autoSubmitted) showToast('Уақыт аяқталды! Емтихан автоматты түрде аяқталды.');
+      render();
+    }
+
+    function renderExam() {
+      if (state.exam.phase === 'setup') return renderExamSetup();
+      if (state.exam.phase === 'running') return renderExamRunning();
+      return renderExamResults();
+    }
+
+    function renderExamSetup() {
+      const e = state.exam;
+      const pools = [
+        { key: 'all', label: 'Барлық сұрақтар (50)' },
+        { key: 'multi', label: 'Тек 2–3 жауапты (30)' },
+        { key: 'type1', label: 'Тек 1 жауапты (20)' },
+        { key: 'mixed', label: 'Аралас емтихан (10+10+10)' }
+      ];
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827]">Емтихан режимі — Midterm 2</h2>
+            <p class="text-sm text-[#4B5563] mt-1">
+              Сұрақтар базасын, санын және уақытты таңдап, нақты емтихан тапсырыңыз.
+            </p>
+          </div>
+
+          <!-- Pool Selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар жинағы</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${pools.map(p => `
+                <button type="button" onclick="setExamPool('${p.key}')"
+                  class="py-3 px-4 rounded-xl text-sm font-semibold border text-left transition-colors ${e.pool === p.key
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Count Selector (hidden for fixed mixed 10+10+10) -->
+          ${e.pool !== 'mixed' ? `
+            <div class="mb-6">
+              <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар саны</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${[15, 25, 35, 'all'].map(cnt => `
+                  <button type="button" onclick="setExamCount(${cnt === 'all' ? `'all'` : cnt})"
+                    class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.count === cnt
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                      : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                    ${cnt === 'all' ? 'Барлығы' : `${cnt} сұрақ`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="mb-6 p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#4B5563]">
+              Аралас емтихан: <strong class="text-[#111827]">10</strong> бір жауапты + <strong class="text-[#111827]">10</strong> екі жауапты + <strong class="text-[#111827]">10</strong> үш жауапты = <strong class="text-[#111827]">30 сұрақ</strong>.
+            </div>
+          `}
+
+          <!-- Timer Selector -->
+          <div class="mb-7">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Уақыт шектеуі</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${[{ m: 20, l: '20 мин' }, { m: 40, l: '40 мин' }, { m: 60, l: '60 мин' }, { m: 0, l: 'Уақытсыз' }].map(opt => `
+                <button type="button" onclick="setExamMinutes(${opt.m})"
+                  class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.minutes === opt.m
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${opt.l}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="startExam()"
+            class="w-full py-3.5 px-6 rounded-xl text-base font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+            Емтиханды бастау
+          </button>
+        </div>
+      `;
+    }
+
+    function renderExamRunning() {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      const selected = e.selections[e.currentIndex] || [];
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const progressPct = Math.round(((e.currentIndex + 1) / e.queue.length) * 100);
+
+      return `
+        <div class="space-y-5">
+          <!-- Exam Header -->
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-[#111827]">${e.currentIndex + 1} / ${e.queue.length}</span>
+                <span class="text-xs text-[#4B5563]">Жауап берілді: ${answeredCount}</span>
+                ${e.minutes > 0 ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E5E7EB] text-xs font-mono font-bold text-[#111827]">
+                    ⏱ <span id="examTimerDisplay">${formatTime(e.remainingSeconds)}</span>
+                  </span>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleExamGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${e.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              </div>
+            </div>
+            <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+              <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              ${renderTypeBadge(item.type)}
+              ${item.type > 1 ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h2>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: selected.includes(idx),
+                isChecked: false,
+                onClickAttr: `handleExamOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+              <button type="button" onclick="examPrev()" ${e.currentIndex === 0 ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                ← Артқа
+              </button>
+              ${e.currentIndex < e.queue.length - 1 ? `
+                <button type="button" onclick="examNext()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі →
+                </button>
+              ` : `
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#16A34A] hover:bg-green-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Navigator Grid -->
+          ${e.showGrid ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+              <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+                ${e.queue.map((_, idx) => {
+                  const hasAns = (e.selections[idx] || []).length > 0;
+                  let cls = hasAns
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+                  if (idx === e.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+                  return `
+                    <button type="button" onclick="goToExamIndex(${idx})"
+                      class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderExamResults() {
+      const e = state.exam;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      const byType = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 } };
+
+      const reviewItems = e.queue.map((item, idx) => {
+        const sel = e.selections[idx] || [];
+        const isUnanswered = sel.length === 0;
+        const isCorrect = !isUnanswered && isSelectionExactCorrect(item, sel);
+        byType[item.type].t++;
+        if (isCorrect) {
+          correctCount++;
+          byType[item.type].c++;
+        } else if (isUnanswered) {
+          unansweredCount++;
+        } else {
+          wrongCount++;
+        }
+        return { item, idx, sel, isCorrect, isUnanswered };
+      });
+
+      const total = e.queue.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const totalMistakes = wrongCount + unansweredCount;
+
+      const filteredReview = reviewItems.filter(r => {
+        if (e.reviewFilter === 'wrong') return !r.isCorrect;
+        if (e.reviewFilter === 'correct') return r.isCorrect;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6">
+          <!-- Summary Card -->
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111827]">Нәтиже: ${pct}%</h2>
+                <p class="text-sm text-[#4B5563] mt-1">
+                  Кеткен уақыт: <strong class="text-[#111827]">${formatTime(e.elapsedSeconds)}</strong>
+                </p>
+              </div>
+              <button type="button" onclick="resetExamToSetup()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                Жаңа емтихан
+              </button>
+            </div>
+
+            <!-- Overall Counts -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="p-3.5 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#16A34A]">${correctCount}</div>
+                <div class="text-xs font-semibold text-[#16A34A]">Дұрыс</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#DC2626]">${wrongCount}</div>
+                <div class="text-xs font-semibold text-[#DC2626]">Қате</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#4B5563]">${unansweredCount}</div>
+                <div class="text-xs font-semibold text-[#4B5563]">Жауапсыз</div>
+              </div>
+            </div>
+
+            <!-- Breakdown by Type -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+              ${[1, 2, 3].filter(t => byType[t].t > 0).map(t => `
+                <div class="px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-white flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-medium text-[#4B5563]">${t} жауапты:</span>
+                  <span class="font-bold text-[#111827]">${byType[t].c} / ${byType[t].t}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Prominent Mistake Review Button -->
+            ${totalMistakes > 0 ? `
+              <div class="p-5 rounded-xl border-2 border-[#DC2626]/30 bg-[#FEF2F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-base font-bold text-[#DC2626]">Қателерді бірден бекітіңіз</h3>
+                  <p class="text-xs sm:text-sm text-[#111827]/80 mt-0.5">
+                    Қате немесе жауапсыз қалған ${totalMistakes} сұрақ «Қатемен жұмыс» тізіміне сақталды.
+                  </p>
+                </div>
+                <button type="button" onclick="startExamMistakeDrill()"
+                  class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors shrink-0">
+                  Қатемен жұмыс жасау (${totalMistakes} сұрақ)
+                </button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center text-sm font-bold text-[#16A34A]">
+                Керемет! Барлық сұрақтарға дұрыс жауап бердіңіз!
+              </div>
+            `}
+          </div>
+
+          <!-- Question-by-question Review -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-lg font-bold text-[#111827]">Толық талдау</h3>
+              <div class="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-1 gap-1">
+                <button type="button" onclick="setExamReviewFilter('all')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'all' ? 'bg-[#2563EB] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Барлығы (${total})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('wrong')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'wrong' ? 'bg-[#DC2626] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек қателер (${totalMistakes})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('correct')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'correct' ? 'bg-[#16A34A] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек дұрыстар (${correctCount})
+                </button>
+              </div>
+            </div>
+
+            ${filteredReview.map(({ item, idx, sel, isCorrect, isUnanswered }) => `
+              <div class="bg-white border ${isCorrect ? 'border-[#E5E7EB]' : 'border-[#DC2626]/40'} rounded-2xl p-5">
+                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${isCorrect
+                    ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]/30'
+                    : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/30'}">
+                    #${idx + 1} • ${isCorrect ? 'Дұрыс' : (isUnanswered ? 'Жауапсыз' : 'Қате')}
+                  </span>
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-[#111827] mb-3.5">${escapeHtml(item.q)}</p>
+                <div class="space-y-2">
+                  ${item.options.map((opt, oIdx) => renderOptionButton({
+                    opt,
+                    idx: oIdx,
+                    type: item.type,
+                    isSelected: sel.includes(oIdx),
+                    isChecked: true,
+                    onClickAttr: ''
+                  })).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExamPool(p) { state.exam.pool = p; render(); }
+    function setExamCount(c) { state.exam.count = c; render(); }
+    function setExamMinutes(m) { state.exam.minutes = m; render(); }
+    function toggleExamGrid() { state.exam.showGrid = !state.exam.showGrid; render(); }
+    function examPrev() { if (state.exam.currentIndex > 0) { state.exam.currentIndex--; render(); } }
+    function examNext() { if (state.exam.currentIndex < state.exam.queue.length - 1) { state.exam.currentIndex++; render(); } }
+    function goToExamIndex(i) { state.exam.currentIndex = i; render(); }
+    function setExamReviewFilter(f) { state.exam.reviewFilter = f; render(); }
+    function resetExamToSetup() { state.exam.phase = 'setup'; render(); }
+
+    // =========================================================================
+    // 7. MISTAKES REVIEW MODE ("ҚАТЕМЕН ЖҰМЫС")
+    // =========================================================================
+    function initMistakeDrill(idsArray, label, isExamDrill = false) {
+      const uniqueIds = Array.from(new Set(idsArray));
+      const rawList = RAW_QUESTIONS.filter(q => uniqueIds.includes(q.id));
+      state.mistakes.queue = shuffleArray(rawList).map(q => prepareQuestion(q, true));
+      state.mistakes.selected = [];
+      state.mistakes.checked = false;
+      state.mistakes.sourceLabel = label;
+      state.mistakes.totalStarted = state.mistakes.queue.length;
+      state.mistakes.resolvedCount = 0;
+      state.mistakes.isExamDrill = isExamDrill;
+    }
+
+    function startExamMistakeDrill() {
+      if (!state.exam.lastMissedIds.length) return;
+      initMistakeDrill(state.exam.lastMissedIds, 'Емтихан қателері', true);
+      state.activeTab = 'mistakes';
+      render();
+    }
+
+    function openMistakesTab() {
+      state.activeTab = 'mistakes';
+      if (!state.mistakes.isExamDrill || state.mistakes.queue.length === 0) {
+        initMistakeDrill(Array.from(state.savedMistakes), 'Барлық сақталған қателер', false);
+      }
+      render();
+    }
+
+    function handleMistakeOptionClick(optIdx) {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      const item = m.queue[0];
+
+      if (item.type === 1) {
+        m.selected = [optIdx];
+        m.checked = true;
+        if (isSelectionExactCorrect(item, [optIdx])) {
+          removeMistakeId(item.id);
+          showToast('Қате түзетілді және тізімнен алынды ✓');
+        }
+        render();
+      } else {
+        const pos = m.selected.indexOf(optIdx);
+        if (pos >= 0) m.selected.splice(pos, 1);
+        else m.selected.push(optIdx);
+        render();
+      }
+    }
+
+    function checkMistakeMultiAnswer() {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      if (m.selected.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      const item = m.queue[0];
+      m.checked = true;
+      if (isSelectionExactCorrect(item, m.selected)) {
+        removeMistakeId(item.id);
+        showToast('Қате түзетілді және тізімнен алынды ✓');
+      }
+      render();
+    }
+
+    function nextMistakeQuestion() {
+      const m = state.mistakes;
+      if (!m.checked || m.queue.length === 0) return;
+      const current = m.queue.shift();
+      const wasCorrect = isSelectionExactCorrect(current, m.selected);
+
+      if (wasCorrect) {
+        m.resolvedCount++;
+      } else {
+        const raw = RAW_QUESTIONS.find(r => r.id === current.id);
+        if (raw) m.queue.push(prepareQuestion(raw, true));
+      }
+      m.selected = [];
+      m.checked = false;
+      render();
+    }
+
+    function requestClearAllMistakes() {
+      showModal({
+        title: 'Қателер тізімін тазалау',
+        message: 'Сақталған барлық қате сұрақтарды тізімнен өшіруді растайсыз ба?',
+        confirmText: 'Тазалау',
+        onConfirm: () => {
+          state.savedMistakes.clear();
+          persistMistakes();
+          state.mistakes.queue = [];
+          state.mistakes.selected = [];
+          state.mistakes.checked = false;
+          state.mistakes.isExamDrill = false;
+          showToast('Қателер тізімі тазаланды');
+          render();
+        }
+      });
+    }
+
+    function renderMistakes() {
+      const m = state.mistakes;
+      if (m.queue.length === 0) {
+        const wasDrilling = m.totalStarted > 0 && m.resolvedCount > 0;
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#F0FDF4] border border-[#16A34A]/30 flex items-center justify-center text-[#16A34A]">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827] mb-2">
+              ${wasDrilling ? 'Барлық қателер сәтті түзетілді!' : 'Қате кеткен сұрақтар жоқ'}
+            </h2>
+            <p class="text-sm text-[#4B5563] max-w-md mx-auto mb-6">
+              ${wasDrilling
+                ? `Сіз ${m.resolvedCount} сұрақтың барлығына дұрыс жауап бердіңіз.`
+                : 'Дайындық немесе Емтихан режимінде қате жіберген сұрақтарыңыз осында автоматты түрде жиналады.'}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${state.savedMistakes.size > 0 ? `
+                <button type="button" onclick="initMistakeDrill(Array.from(state.savedMistakes), 'Барлық сақталған қателер', false); render();"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors">
+                  Қалған қателер (${state.savedMistakes.size})
+                </button>
+              ` : ''}
+              <button type="button" onclick="switchTab('exam')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Емтиханға өту
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = m.queue[0];
+      const isCorrect = m.checked && isSelectionExactCorrect(item, m.selected);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#111827]">
+                Қатемен жұмыс — ${m.queue.length} сұрақ қалды
+              </h2>
+              <p class="text-xs text-[#4B5563] mt-0.5">${escapeHtml(m.sourceLabel)} • Түзетілді: ${m.resolvedCount}</p>
+            </div>
+            <button type="button" onclick="requestClearAllMistakes()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#DC2626] hover:bg-[#FEF2F2] transition-colors">
+              Тізімді тазалау
+            </button>
+          </div>
+
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/30">#${item.id}</span>
+                ${renderTypeBadge(item.type)}
+              </div>
+              ${item.type > 1 && !m.checked ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${m.selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${m.selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: m.selected.includes(idx),
+                isChecked: m.checked,
+                onClickAttr: `handleMistakeOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            ${item.type > 1 && !m.checked ? `
+              <div class="mt-5">
+                <button type="button" onclick="checkMistakeMultiAnswer()"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Жауапты тексеру
+                </button>
+              </div>
+            ` : ''}
+
+            ${m.checked ? `
+              <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold ${isCorrect
+                ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+                : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+                ${isCorrect
+                  ? '✓ Дұрыс! Сұрақ қателер тізімінен сәтті алынды.'
+                  : '✕ Қайтадан қате. Бұл сұрақ меңгерілгенше тізім соңында қайта беріледі.'}
+              </div>
+              <div class="mt-5 flex justify-end">
+                <button type="button" onclick="nextMistakeQuestion()"
+                  class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі сұрақ →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. QUESTION BANK ("СҰРАҚТАР БАЗАСЫ")
+    // =========================================================================
+    function getFilteredBankQuestions() {
+      const b = state.bank;
+      const q = b.search.trim().toLowerCase();
+      return getFilteredRawQuestions(b.filter).filter(item => {
+        if (!q) return true;
+        return item.q.toLowerCase().includes(q)
+          || item.correct.some(v => v.toLowerCase().includes(q))
+          || item.wrong.some(v => v.toLowerCase().includes(q));
+      });
+    }
+
+    function renderBank() {
+      const b = state.bank;
+      const filters = [
+        { key: 'all', label: 'Барлығы (50)' },
+        { key: 'type1', label: '1 жауапты (20)' },
+        { key: 'type2', label: '2 жауапты (15)' },
+        { key: 'type3', label: '3 жауапты (15)' },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${state.bookmarks.size})` }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-[#4B5563] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input type="text" value="${escapeHtml(b.search)}" oninput="onBankSearch(this.value)"
+                  placeholder="50 сұрақ ішінен іздеу..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] placeholder-[#4B5563] focus:outline-none focus:border-[#2563EB]" />
+              </div>
+              <button type="button" onclick="toggleBankHideAnswers()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors shrink-0 ${b.hideAnswers
+                  ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                  : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50'}">
+                ${b.hideAnswers ? 'Жауаптарды көрсету' : 'Жауаптарды жасыру'}
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setBankFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${b.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="bankListContainer" class="space-y-3">
+            ${renderBankCards(getFilteredBankQuestions())}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBankCards(list) {
+      const b = state.bank;
+      if (list.length === 0) {
+        return `<div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center text-sm text-[#4B5563]">Сұрақтар табылмады.</div>`;
+      }
+      return list.map(item => {
+        const isBookmarked = state.bookmarks.has(item.id);
+        const showAns = !b.hideAnswers || b.revealedIds.has(item.id);
+        const allVariants = [
+          ...item.correct.map(t => ({ text: t, isCorrect: true })),
+          ...item.wrong.map(t => ({ text: t, isCorrect: false }))
+        ];
+
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-[#4B5563]">#${item.id}</span>
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-[#111827] leading-snug">${escapeHtml(item.q)}</h3>
+              </div>
+              <button type="button" onclick="toggleBookmark(${item.id})" title="Қиын сұраққа сақтау"
+                class="text-lg leading-none px-2.5 py-1 rounded-lg border border-[#E5E7EB] hover:bg-gray-50 transition-colors shrink-0 ${isBookmarked ? 'text-[#D97706]' : 'text-[#4B5563]'}">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+            </div>
+
+            <div class="space-y-1.5 mt-3">
+              ${allVariants.map((v, i) => {
+                const highlight = showAns && v.isCorrect;
+                return `
+                  <div class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${highlight
+                    ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A] font-semibold'
+                    : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">
+                    <span class="font-bold shrink-0">${highlight ? '✓' : LETTERS[i] + '.'}</span>
+                    <span>${escapeHtml(v.text)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${!showAns ? `
+              <div class="mt-3">
+                <button type="button" onclick="revealBankAnswer(${item.id})"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                  Дұрыс жауапты көрсету
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onBankSearch(val) {
+      state.bank.search = val;
+      const el = document.getElementById('bankListContainer');
+      if (el) el.innerHTML = renderBankCards(getFilteredBankQuestions());
+    }
+    function setBankFilter(f) { state.bank.filter = f; render(); }
+    function toggleBankHideAnswers() { state.bank.hideAnswers = !state.bank.hideAnswers; state.bank.revealedIds.clear(); render(); }
+    function revealBankAnswer(id) { state.bank.revealedIds.add(id); render(); }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS (1–8, Enter, ArrowLeft, ArrowRight)
+    // =========================================================================
+    document.addEventListener('keydown', (ev) => {
+      if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('modalOverlay').classList.contains('hidden')) return;
+
+      const num = parseInt(ev.key, 10);
+      if (num >= 1 && num <= 8) {
+        const optIdx = num - 1;
+        if (state.activeTab === 'practice' && state.practice.queue[state.practice.currentIndex]) {
+          if (optIdx < state.practice.queue[state.practice.currentIndex].options.length) {
+            handlePracticeOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running' && state.exam.queue[state.exam.currentIndex]) {
+          if (optIdx < state.exam.queue[state.exam.currentIndex].options.length) {
+            handleExamOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          if (optIdx < state.mistakes.queue[0].options.length) {
+            handleMistakeOptionClick(optIdx);
+          }
+        }
+      } else if (ev.key === 'Enter') {
+        if (state.activeTab === 'practice') {
+          const p = state.practice;
+          const item = p.queue[p.currentIndex];
+          if (!item) return;
+          if (item.type > 1 && !p.checked[p.currentIndex]) checkPracticeMultiAnswer();
+          else practiceNext();
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running') {
+          examNext();
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          const m = state.mistakes;
+          if (m.queue[0].type > 1 && !m.checked) checkMistakeMultiAnswer();
+          else if (m.checked) nextMistakeQuestion();
+        }
+      } else if (ev.key === 'ArrowRight') {
+        if (state.activeTab === 'practice') practiceNext();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examNext();
+        else if (state.activeTab === 'mistakes' && state.mistakes.checked) nextMistakeQuestion();
+      } else if (ev.key === 'ArrowLeft') {
+        if (state.activeTab === 'practice') practicePrev();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examPrev();
+      }
+    });
+
+    // =========================================================================
+    // 10. NAVIGATION & MAIN RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      if (tab === 'mistakes') {
+        openMistakesTab();
+        return;
+      }
+      state.activeTab = tab;
+      render();
+    }
+
+    function updateNavTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-[#2563EB] text-white'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-white text-[#4B5563] hover:bg-gray-50 hover:text-[#111827]';
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function render() {
+      updateNavTabs();
+      updateMistakesBadge();
+      const root = document.getElementById('appRoot');
+      if (state.activeTab === 'practice') root.innerHTML = renderPractice();
+      else if (state.activeTab === 'exam') root.innerHTML = renderExam();
+      else if (state.activeTab === 'mistakes') root.innerHTML = renderMistakes();
+      else root.innerHTML = renderBank();
+    }
+
+    // Initialize
+    initPractice();
+    updateMistakesBadge();
+    render();
+  </script>
+</body>
+</html>
